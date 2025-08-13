@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# Env Vars:
+# REGISTRY: name of the image registry/namespace to store the images
+# NOCACHE: set this to "--no-cache" to turn off the Docker build cache
+#
+# NOTE: to run this you MUST set the REGISTRY environment variable to
+# your own image registry/namespace otherwise the `docker push` commands
+# will fail due to an auth failure. Which means, you also need to be logged
+# into that registry before you run it.
+#
+# For image registry see:
+# https://hub.docker.com/repositories/ncrowthe
+#
+# NOTE: For IBM PC.  Open Rancher then open an Ubuntu terminal as admin and send docker commands line by line
+
+set -ex
+export REGISTRY=${REGISTRY:-docker.io/ncrowthe}
+
+# Build the image
+docker build ${NOCACHE} -t ${REGISTRY}/monday . --platform linux/amd64
+
+# And push it
+docker push ${REGISTRY}/monday
+
